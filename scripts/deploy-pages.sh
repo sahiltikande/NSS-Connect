@@ -10,7 +10,7 @@ ROOT="$(git rev-parse --show-toplevel)"
 OUT="$(mktemp -d)"
 
 cd "$ROOT/frontend"
-npm ci
+[ -x node_modules/.bin/vite ] || npm ci
 # MSYS_NO_PATHCONV stops Git Bash on Windows from rewriting /NSS-Connect/ into a Windows path
 MSYS_NO_PATHCONV=1 MSYS2_ENV_CONV_EXCL='*' \
   VITE_BASE="/$REPO_NAME/" VITE_API_BASE="$API_BASE" VITE_DEMO=true npx vite build
