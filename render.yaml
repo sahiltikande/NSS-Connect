@@ -1,0 +1,30 @@
+# Render Blueprint: hosts the Spring Boot API for the public demo.
+# The website itself is on GitHub Pages (published to the gh-pages branch by scripts/deploy-pages.sh).
+#
+# Demo mode: runs the "dev" profile, an in-memory H2 database with seeded demo
+# accounts. Data resets whenever the free instance restarts or wakes from sleep.
+# For real use, switch to SPRING_PROFILES_ACTIVE=prod with a MySQL database.
+services:
+  - type: web
+    name: nss-connect-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/v1/departments
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: dev
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://sahiltikande.github.io
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CERT_HASH_SALT
+        generateValue: true
+      # Keeps the JVM inside the free plan's 512 MB of memory
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx320m -XX:MaxMetaspaceSize=128m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1
+      # Optional: paste an OpenAI key in the Render dashboard to enable AI reports
+      - key: SPRING_AI_OPENAI_API_KEY
+        sync: false

@@ -1,0 +1,32 @@
+# Secrets - never commit real .env files (anywhere in the tree)
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+*.war
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime data
+storage/
+backend/storage/
+logs/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+*.swp
+Thumbs.db
+.DS_Store
+
+# Local AI-assistant files
+.claude/

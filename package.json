@@ -1,0 +1,16 @@
+{
+  "name": "nss-connect",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:backend": "cd backend && mvn spring-boot:run -DskipTests",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "setup": "cd frontend && npm install",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && mvn -B package"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

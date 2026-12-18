@@ -1,0 +1,12 @@
+package com.nssconnect.core.repository;
+
+import com.nssconnect.core.entity.CertificateTemplate;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface CertificateTemplateRepository extends JpaRepository<CertificateTemplate, Long> {
+    Optional<CertificateTemplate> findFirstByIsActiveTrue();
+}

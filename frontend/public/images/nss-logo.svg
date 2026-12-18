@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NSS logo">
+  <title>National Service Scheme</title>
+  <!-- Konark wheel emblem: red rim, eight navy spokes, red hub -->
+  <circle cx="50" cy="50" r="49" fill="#fff"/>
+  <circle cx="50" cy="50" r="43" fill="none" stroke="#d32f2f" stroke-width="7"/>
+  <circle cx="50" cy="50" r="37" fill="none" stroke="#1e2f6b" stroke-width="2.2"/>
+  <g stroke="#1e2f6b" stroke-width="4.6" stroke-linecap="round">
+    <line x1="50" y1="15" x2="50" y2="85"/>
+    <line x1="15" y1="50" x2="85" y2="50"/>
+    <line x1="25.25" y1="25.25" x2="74.75" y2="74.75"/>
+    <line x1="74.75" y1="25.25" x2="25.25" y2="74.75"/>
+  </g>
+  <g fill="#d32f2f">
+    <circle cx="50" cy="15.5" r="3.4"/><circle cx="50" cy="84.5" r="3.4"/>
+    <circle cx="15.5" cy="50" r="3.4"/><circle cx="84.5" cy="50" r="3.4"/>
+    <circle cx="25.6" cy="25.6" r="3.4"/><circle cx="74.4" cy="74.4" r="3.4"/>
+    <circle cx="74.4" cy="25.6" r="3.4"/><circle cx="25.6" cy="74.4" r="3.4"/>
+  </g>
+  <circle cx="50" cy="50" r="11" fill="#d32f2f"/>
+  <circle cx="50" cy="50" r="4.5" fill="#1e2f6b"/>
+</svg>
